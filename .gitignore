@@ -1,0 +1,8 @@
+node_modules/
+dist/
+output/
+*.tsbuildinfo
+vite.log
+vite.err.log
+.env
+.env.*
