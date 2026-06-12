@@ -204,33 +204,66 @@ const aboutDecor = [
 const services = [
   {
     number: '01',
-    name: 'Смыслы',
+    name: 'Анализ',
     description:
-      'Упаковка ценности продукта, сильных сторон и ключевых сообщений, чтобы бизнес говорил понятнее и точнее.',
+      'Разбираю бизнес, продукт, аудиторию и конкурентов, чтобы понять, какие смыслы и форматы будут работать именно в этой нише.',
   },
   {
     number: '02',
-    name: 'Рубрики',
+    name: 'Сценарии',
     description:
-      'Создание структуры тем, которая помогает регулярно выходить в контент без хаоса и случайных публикаций.',
+      'Придумываю идеи и сценарии для коротких видео: хуки, структура ролика, подача, нативная реклама и прогрев аудитории.',
   },
   {
     number: '03',
-    name: 'Контент-план',
+    name: 'Монтаж',
     description:
-      'Понятный план публикаций, прогревов и коммуникации, который поддерживает внимание аудитории.',
+      'Собираю динамичные короткие видео для TikTok, Reels и Shorts: ритм, субтитры, акценты, музыка и удержание внимания.',
   },
   {
     number: '04',
-    name: 'Подача',
+    name: 'Контент-план',
     description:
-      'Настройка тона, формата и логики рассказа о продукте, чтобы контент звучал уверенно и живо.',
+      'Выстраиваю систему публикаций: что снимать, когда выкладывать, какие темы раскрывать и как не публиковать хаотично.',
   },
   {
     number: '05',
-    name: 'Продажи',
+    name: 'Ведение',
     description:
-      'Контент, который повышает доверие, объясняет ценность и мягко ведет клиента к покупке.',
+      'Помогаю бизнесу регулярно выходить в контент: от идей и сценариев до готовых материалов для публикации.',
+  },
+];
+
+const workProcess = [
+  {
+    number: '01',
+    name: 'Разбор',
+    description:
+      'Сначала изучаю бизнес, продукт, аудиторию, конкурентов и текущие соцсети.',
+  },
+  {
+    number: '02',
+    name: 'Система',
+    description:
+      'Собираю основу: смыслы, рубрики, форматы, идеи и контент-логику.',
+  },
+  {
+    number: '03',
+    name: 'Производство',
+    description:
+      'Готовлю сценарии, структуру роликов, визуальную подачу и монтаж.',
+  },
+  {
+    number: '04',
+    name: 'Публикация',
+    description:
+      'Контент выходит регулярно, а не случайно: с понятной целью, темой и ролью в общей системе.',
+  },
+  {
+    number: '05',
+    name: 'Улучшение',
+    description:
+      'Смотрим, какие форматы цепляют лучше, и усиливаем контент через новые идеи, подачу и сценарии.',
   },
 ];
 
@@ -450,9 +483,9 @@ function HeroSection() {
       <FadeIn
         delay={0.15}
         y={40}
-        className="mt-6 w-full overflow-hidden sm:mt-4 md:-mt-5"
+        className="mt-10 w-full overflow-hidden sm:mt-4 md:-mt-5"
       >
-        <h1 className="hero-heading pointer-events-none w-full whitespace-nowrap text-[14vw] font-black uppercase leading-none tracking-[0.04em] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw]">
+        <h1 className="hero-heading pointer-events-none w-full whitespace-nowrap text-[16vw] font-black uppercase leading-none tracking-[0.075em] sm:text-[15vw] sm:tracking-[0.04em] md:text-[16vw] lg:text-[17.5vw]">
           SHMN
         </h1>
       </FadeIn>
@@ -460,7 +493,7 @@ function HeroSection() {
       <FadeIn
         delay={0.6}
         y={30}
-        className="absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:top-auto sm:bottom-0 sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
+        className="absolute left-[43%] top-1/2 z-10 w-[260px] -translate-x-1/2 -translate-y-1/2 sm:left-1/2 sm:top-auto sm:bottom-0 sm:w-[360px] sm:translate-y-0 md:w-[440px] lg:w-[520px]"
       >
         <Magnet
           padding={150}
@@ -617,6 +650,41 @@ function ServicesSection() {
               </h3>
               <p className="max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-light leading-relaxed text-[#0C0C0C] opacity-60">
                 {service.description}
+              </p>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function WorkProcessSection() {
+  return (
+    <section id="process" className="bg-white px-5 pb-20 sm:px-8 sm:pb-24 md:px-10 md:pb-32">
+      <FadeIn delay={0} y={40}>
+        <h2 className="mb-16 text-center text-[clamp(2.75rem,10vw,140px)] font-black uppercase leading-none tracking-tight text-[#0C0C0C] sm:mb-20 md:mb-28">
+          Как проходит работа
+        </h2>
+      </FadeIn>
+
+      <div className="mx-auto max-w-5xl">
+        {workProcess.map((step, index) => (
+          <FadeIn
+            key={step.number}
+            delay={index * 0.1}
+            y={30}
+            className="flex items-start gap-6 border-t border-[rgba(12,12,12,0.15)] py-8 last:border-b sm:gap-10 sm:py-10 md:gap-14 md:py-12"
+          >
+            <span className="min-w-[96px] text-[clamp(3rem,10vw,140px)] font-black leading-none text-[#0C0C0C] sm:min-w-[140px] md:min-w-[180px]">
+              {step.number}
+            </span>
+            <div className="pt-1 sm:pt-3 md:pt-6">
+              <h3 className="mb-3 text-[clamp(1rem,2.2vw,2.1rem)] font-medium uppercase text-[#0C0C0C]">
+                {step.name}
+              </h3>
+              <p className="max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-light leading-relaxed text-[#0C0C0C] opacity-60">
+                {step.description}
               </p>
             </div>
           </FadeIn>
@@ -816,6 +884,7 @@ function App() {
       <MarqueeSection />
       <AboutSection />
       <ServicesSection />
+      <WorkProcessSection />
       <ProjectsSection />
       <FooterSection />
     </main>
