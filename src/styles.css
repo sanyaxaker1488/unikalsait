@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,12 +10,17 @@
   padding: 0;
 }
 
+:root {
+  --font-display: 'Kanit', Arial, sans-serif;
+  --font-body: 'Manrope', Arial, sans-serif;
+}
+
 html,
 body,
 #root {
   min-height: 100%;
   background: #0c0c0c;
-  font-family: 'Kanit', sans-serif;
+  font-family: var(--font-body);
 }
 
 body {
@@ -23,8 +28,22 @@ body {
 }
 
 .hero-heading {
+  font-family: var(--font-display);
   background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+h1,
+h2,
+.font-black {
+  font-family: var(--font-display);
+}
+
+a,
+button,
+.text-xs,
+.text-sm {
+  font-family: var(--font-body);
 }

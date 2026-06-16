@@ -44,8 +44,16 @@ type MagnetProps = {
 type Project = {
   number: string;
   category: string;
+  description: string;
   portfolioUrl: string;
   images: [string, string, string];
+};
+
+type Package = {
+  number: string;
+  name: string;
+  description: string;
+  includes: string;
 };
 
 const TELEGRAM_URL = 'https://t.me/sshimandigital';
@@ -65,6 +73,9 @@ type MarqueeVisual = {
 };
 
 const createMarqueeVisual = ({ accent, index, kind, label, title }: MarqueeVisual) => {
+  const isLongTitle = title.length > 11;
+  const titleFontSize = isLongTitle ? 25 : 28;
+  const titleLetterSpacing = isLongTitle ? 0.7 : 1.2;
   const visualLayers: Record<MarqueeVisualKind, string> = {
     plan: `
       <g opacity="0.95">
@@ -129,6 +140,14 @@ const createMarqueeVisual = ({ accent, index, kind, label, title }: MarqueeVisua
         <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="18"/>
         </filter>
+        <linearGradient id="textShade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#0C0C0C" stop-opacity="0.72"/>
+          <stop offset="0.72" stop-color="#0C0C0C" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#0C0C0C" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="visualSafe">
+          <rect x="210" y="22" width="186" height="90" rx="18"/>
+        </clipPath>
       </defs>
       <rect width="420" height="270" rx="24" fill="url(#bg)"/>
       <rect width="420" height="270" rx="24" fill="url(#aura)"/>
@@ -136,10 +155,13 @@ const createMarqueeVisual = ({ accent, index, kind, label, title }: MarqueeVisua
       <path d="M34 42h352M34 228h352" stroke="rgba(215,226,234,0.08)"/>
       <path d="M42 60h96" stroke="rgba(215,226,234,0.25)" stroke-width="8" stroke-linecap="round"/>
       <path d="M42 88h62" stroke="${accent}" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
-      <text x="42" y="136" fill="#D7E2EA" font-family="Kanit, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="1.2">${title}</text>
-      <text x="42" y="166" fill="#D7E2EA" font-family="Kanit, Arial, sans-serif" font-size="13" font-weight="500" opacity="0.64" letter-spacing="2.5">${label}</text>
+      <g transform="translate(108 -72) scale(0.58)" opacity="0.86" clip-path="url(#visualSafe)">
+        ${visualLayers[kind]}
+      </g>
+      <rect x="26" y="106" width="286" height="74" rx="16" fill="url(#textShade)"/>
+      <text x="42" y="136" fill="#D7E2EA" font-family="Kanit, Arial, sans-serif" font-size="${titleFontSize}" font-weight="800" letter-spacing="${titleLetterSpacing}">${title}</text>
+      <text x="42" y="166" fill="#D7E2EA" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="600" opacity="0.64" letter-spacing="2.4">${label}</text>
       <text x="42" y="216" fill="#D7E2EA" font-family="Kanit, Arial, sans-serif" font-size="42" font-weight="900" opacity="0.13" letter-spacing="3">${index}</text>
-      ${visualLayers[kind]}
     </svg>
   `;
 
@@ -147,27 +169,16 @@ const createMarqueeVisual = ({ accent, index, kind, label, title }: MarqueeVisua
 };
 
 const marqueeImages = [
-  { index: '01', title: 'Смыслы', label: 'ценность продукта', kind: 'map', accent: '#BBCCD7' },
-  { index: '02', title: 'Рубрики', label: 'регулярная сетка', kind: 'cards', accent: '#B600A8' },
-  { index: '03', title: 'План', label: 'контент без хаоса', kind: 'plan', accent: '#BE4C00' },
-  { index: '04', title: 'Подача', label: 'тон и формат', kind: 'dashboard', accent: '#7621B0' },
-  { index: '05', title: 'Прогрев', label: 'путь к покупке', kind: 'funnel', accent: '#BBCCD7' },
-  { index: '06', title: 'Доверие', label: 'системная связь', kind: 'map', accent: '#B600A8' },
-  { index: '07', title: 'Продукт', label: 'ясное объяснение', kind: 'cards', accent: '#BE4C00' },
-  { index: '08', title: 'Контакт', label: 'коммуникация', kind: 'dashboard', accent: '#7621B0' },
-  { index: '09', title: 'Аудит', label: 'точки роста', kind: 'plan', accent: '#BBCCD7' },
-  { index: '10', title: 'Стратегия', label: 'единая логика', kind: 'funnel', accent: '#B600A8' },
-  { index: '11', title: 'Упаковка', label: 'смыслы и форма', kind: 'cards', accent: '#BE4C00' },
-  { index: '12', title: 'Сценарии', label: 'регулярный выход', kind: 'plan', accent: '#7621B0' },
-  { index: '13', title: 'Ритм', label: 'контент-система', kind: 'dashboard', accent: '#BBCCD7' },
-  { index: '14', title: 'Форматы', label: 'карточки и посты', kind: 'cards', accent: '#B600A8' },
-  { index: '15', title: 'Линейка', label: 'подача оффера', kind: 'funnel', accent: '#BE4C00' },
-  { index: '16', title: 'Ниши', label: 'адаптация речи', kind: 'map', accent: '#7621B0' },
-  { index: '17', title: 'Темы', label: 'матрица идей', kind: 'plan', accent: '#BBCCD7' },
-  { index: '18', title: 'Воронка', label: 'внимание и спрос', kind: 'funnel', accent: '#B600A8' },
-  { index: '19', title: 'Голос', label: 'спокойная подача', kind: 'dashboard', accent: '#BE4C00' },
-  { index: '20', title: 'Связь', label: 'диалог с рынком', kind: 'map', accent: '#7621B0' },
-  { index: '21', title: 'Продажи', label: 'контент работает', kind: 'cards', accent: '#BBCCD7' },
+  { index: '01', title: 'Контент', label: 'идеи и ролики', kind: 'cards', accent: '#BBCCD7' },
+  { index: '02', title: 'Профиль', label: 'упаковка страницы', kind: 'dashboard', accent: '#B600A8' },
+  { index: '03', title: 'Съёмка', label: 'ТЗ и сценарии', kind: 'plan', accent: '#BE4C00' },
+  { index: '04', title: 'Соцсети', label: 'ведение и публикации', kind: 'map', accent: '#7621B0' },
+  { index: '05', title: 'Заявка', label: 'кнопки и форма', kind: 'funnel', accent: '#BBCCD7' },
+  { index: '06', title: 'Автоматизация', label: 'бот и уведомления', kind: 'dashboard', accent: '#B600A8' },
+  { index: '07', title: 'Возврат', label: 'повторные касания', kind: 'map', accent: '#BE4C00' },
+  { index: '08', title: 'Разбор', label: 'где теряются обращения', kind: 'plan', accent: '#7621B0' },
+  { index: '09', title: 'Доверие', label: 'смыслы и доказательства', kind: 'cards', accent: '#BBCCD7' },
+  { index: '10', title: 'Путь клиента', label: 'от просмотра к действию', kind: 'funnel', accent: '#B600A8' },
 ].map((card) => createMarqueeVisual(card as MarqueeVisual));
 
 const aboutDecor = [
@@ -204,33 +215,33 @@ const aboutDecor = [
 const services = [
   {
     number: '01',
-    name: 'Анализ',
+    name: 'Разбор',
     description:
-      'Разбираю бизнес, продукт, аудиторию и конкурентов, чтобы понять, какие смыслы и форматы будут работать именно в этой нише.',
+      'Анализирую бизнес, рынок, конкурентов, сайт, соцсети и путь клиента. Нахожу места, где теряется доверие или заявка.',
   },
   {
     number: '02',
-    name: 'Сценарии',
+    name: 'Контент и соцсети',
     description:
-      'Придумываю идеи и сценарии для коротких видео: хуки, структура ролика, подача, нативная реклама и прогрев аудитории.',
+      'Придумываю идеи, рубрики, сценарии, даю ТЗ на съёмку, монтирую ролики и помогаю вести соцсети регулярно.',
   },
   {
     number: '03',
-    name: 'Монтаж',
+    name: 'Упаковка',
     description:
-      'Собираю динамичные короткие видео для TikTok, Reels и Shorts: ритм, субтитры, акценты, музыка и удержание внимания.',
+      'Помогаю оформить профиль или страницу: описание, закрепы, актуальное, кнопки, CTA, ссылка и визуальная структура.',
   },
   {
     number: '04',
-    name: 'Контент-план',
+    name: 'Путь к заявке',
     description:
-      'Выстраиваю систему публикаций: что снимать, когда выкладывать, какие темы раскрывать и как не публиковать хаотично.',
+      'Проверяю, понятно ли человеку после контента, куда нажать, как написать и где оставить заявку.',
   },
   {
     number: '05',
-    name: 'Ведение',
+    name: 'Автоматизация',
     description:
-      'Помогаю бизнесу регулярно выходить в контент: от идей и сценариев до готовых материалов для публикации.',
+      'Подключаю простые инструменты: форму, мессенджер, бота, уведомления, таблицу заявок и возврат клиентов.',
   },
 ];
 
@@ -239,31 +250,58 @@ const workProcess = [
     number: '01',
     name: 'Разбор',
     description:
-      'Сначала изучаю бизнес, продукт, аудиторию, конкурентов и текущие соцсети.',
+      'Изучаю бизнес, продукт, рынок, конкурентов, сайт, соцсети и текущий путь клиента.',
   },
   {
     number: '02',
     name: 'Система',
     description:
-      'Собираю основу: смыслы, рубрики, форматы, идеи и контент-логику.',
+      'Собираю основу: смыслы, рубрики, идеи, форматы, контент-план и логику ведения соцсетей.',
   },
   {
     number: '03',
-    name: 'Производство',
+    name: 'Съёмка',
     description:
-      'Готовлю сценарии, структуру роликов, визуальную подачу и монтаж.',
+      'Готовлю сценарии и подробное ТЗ: что снять, какие кадры нужны, какие фразы сказать и какой результат показать.',
   },
   {
     number: '04',
-    name: 'Публикация',
+    name: 'Контент',
     description:
-      'Контент выходит регулярно, а не случайно: с понятной целью, темой и ролью в общей системе.',
+      'Монтирую ролики, помогаю с публикациями и ведением соцсетей. Контент выходит не хаотично, а под задачу бизнеса.',
   },
   {
     number: '05',
-    name: 'Улучшение',
+    name: 'Заявка',
     description:
-      'Смотрим, какие форматы цепляют лучше, и усиливаем контент через новые идеи, подачу и сценарии.',
+      'Проверяю путь к обращению. При необходимости подключаю форму, кнопку, мессенджер, бота, уведомления или таблицу заявок.',
+  },
+];
+
+const packages: Package[] = [
+  {
+    number: '01',
+    name: 'Точка обращения',
+    description:
+      'Для бизнеса, у которого уже есть сайт, соцсети или трафик, но путь к заявке слабый.',
+    includes:
+      'аудит, CTA, кнопки, ссылка, форма, мессенджер, простая таблица заявок.',
+  },
+  {
+    number: '02',
+    name: 'Контент под обращения',
+    description:
+      'Для бизнеса, которому нужно регулярно вести соцсети и делать контент под доверие, интерес и заявки.',
+    includes:
+      'идеи, сценарии, ТЗ на съёмку, монтаж, публикации, контент-план, ведение соцсетей.',
+  },
+  {
+    number: '03',
+    name: 'Контент + заявки',
+    description:
+      'Комплексный пакет: контент, упаковка профиля и простая система обработки обращений.',
+    includes:
+      'контент, профиль, точка заявки, форма/бот/мини-страница, уведомления, таблица, мини-отчёт.',
   },
 ];
 
@@ -271,19 +309,25 @@ const projects: Project[] = [
   {
     number: '01',
     category: 'БАРБЕРШОП',
-    portfolioUrl: DEMOCASE_URL,
+    description:
+      'Показать уровень мастеров, атмосферу места и результат стрижки через нативный короткий ролик.',
+    portfolioUrl: 'https://t.me/shmndemo/4',
     images: [barbershopPreview1, barbershopPreview2, barbershopPreview3],
   },
   {
     number: '02',
     category: 'КОМПЬЮТЕРНЫЙ КЛУБ',
-    portfolioUrl: DEMOCASE_URL,
+    description:
+      'Показать клуб через юмор, лайфстайл и ситуации, в которых аудитория узнаёт себя.',
+    portfolioUrl: 'https://t.me/shmndemo/12',
     images: [computerClubPreview1, computerClubPreview2, computerClubPreview3],
   },
   {
     number: '03',
     category: 'РЕСТОРАН',
-    portfolioUrl: DEMOCASE_URL,
+    description:
+      'Усилить личный бренд ресторатора и привлечь аудиторию через короткие экспертные видео.',
+    portfolioUrl: 'https://t.me/shmndemo/9',
     images: [restaurantPreview1, restaurantPreview2, restaurantPreview3],
   },
 ];
@@ -362,13 +406,13 @@ function Magnet({
   );
 }
 
-function ContactButton() {
+function ContactButton({ children = 'Связаться' }: { children?: ReactNode }) {
   return (
     <a
       href={CONTACT_URL}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex rounded-full px-8 py-3 text-xs font-medium uppercase tracking-widest text-white outline outline-2 outline-offset-[-3px] outline-white transition-opacity duration-200 hover:opacity-80 sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base"
+      className="inline-flex shrink-0 rounded-full px-5 py-3 text-[0.66rem] font-semibold uppercase leading-none tracking-[0.14em] text-white outline outline-2 outline-offset-[-3px] outline-white transition-opacity duration-200 hover:opacity-80 sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base"
       style={{
         background:
           'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
@@ -376,7 +420,7 @@ function ContactButton() {
           '0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset',
       }}
     >
-      Связаться
+      {children}
     </a>
   );
 }
@@ -387,7 +431,7 @@ function LiveProjectButton({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="rounded-full border-2 border-[#D7E2EA] px-8 py-3 text-sm font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:px-10 sm:py-3.5 sm:text-base"
+      className="rounded-full border-2 border-[#D7E2EA] px-8 py-3 text-sm font-semibold uppercase leading-none tracking-[0.14em] text-[#D7E2EA] transition-colors duration-200 hover:bg-[#D7E2EA]/10 sm:px-10 sm:py-3.5 sm:text-base"
     >
       Смотреть
     </a>
@@ -404,7 +448,7 @@ function AnimatedText({ text }: { text: string }) {
   return (
     <p
       ref={ref}
-      className="max-w-[560px] text-center text-[clamp(1rem,2vw,1.35rem)] font-medium leading-relaxed text-[#D7E2EA]"
+      className="max-w-[560px] text-center text-[clamp(1rem,2vw,1.35rem)] font-medium leading-[1.68] text-[#D7E2EA]"
     >
       {text.split('').map((char, index) => (
         <AnimatedCharacter
@@ -446,20 +490,22 @@ function AnimatedCharacter({
 
 function HeroSection() {
   const navItems = [
-    { label: 'Обо мне', href: '#about' },
-    { label: 'Услуги', href: '#services' },
+    { label: 'Главная', href: '#hero' },
+    { label: 'Что делаю', href: '#services', mobileHidden: true },
+    { label: 'Пакеты', href: '#packages' },
     { label: 'Кейсы', href: '#projects' },
+    { label: 'Разбор', href: '#audit' },
     { label: 'Контакт', href: CONTACT_URL },
   ];
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col overflow-x-clip bg-[#0C0C0C]">
+    <section id="hero" className="relative flex min-h-[100dvh] flex-col overflow-x-clip bg-[#0C0C0C]">
       <FadeIn
         as="nav"
         delay={0}
         x={0}
         y={-20}
-        className="relative z-30 flex justify-between px-6 pt-6 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] md:px-10 md:pt-8 md:text-lg lg:text-[1.4rem]"
+        className="relative z-30 flex justify-between gap-3 px-5 pt-6 text-[0.68rem] font-semibold uppercase leading-none tracking-[0.14em] text-[#D7E2EA] sm:px-6 sm:text-sm md:px-10 md:pt-8 md:text-lg lg:text-[1.4rem]"
       >
         {navItems.map((item) => (
           (() => {
@@ -471,7 +517,7 @@ function HeroSection() {
                 href={item.href}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noreferrer' : undefined}
-                className="inline-flex cursor-pointer transition duration-200 hover:opacity-70 active:translate-y-[1px] active:scale-95"
+                className={`inline-flex cursor-pointer transition duration-200 hover:opacity-70 active:translate-y-[1px] active:scale-95 ${item.mobileHidden ? 'hidden sm:inline-flex' : ''}`}
               >
                 {item.label}
               </a>
@@ -510,14 +556,19 @@ function HeroSection() {
         </Magnet>
       </FadeIn>
 
-      <div className="mt-auto flex items-end justify-between px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
+      <div className="mt-auto flex items-end justify-between gap-4 px-6 pb-7 sm:pb-8 md:px-10 md:pb-10">
         <FadeIn delay={0.35} y={20}>
-          <p className="max-w-[160px] text-[clamp(0.75rem,1.4vw,1.5rem)] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[220px] md:max-w-[260px]">
-            создаю контент-системы для бизнеса
-          </p>
+          <div className="max-w-[150px] pb-8 text-[#D7E2EA] sm:max-w-[280px] sm:pb-10 md:max-w-[390px] md:pb-12 lg:pb-14">
+            <p className="text-[clamp(0.72rem,1.35vw,1.45rem)] font-medium uppercase leading-[1.34] tracking-[0.095em] sm:leading-[1.3]">
+              помогаю бизнесу получать больше обращений из соцсетей и сайта
+            </p>
+            <p className="mt-4 hidden text-[0.9rem] font-normal leading-[1.72] text-[#D7E2EA]/68 sm:block md:text-[1.05rem]">
+              Контент, упаковка страницы и путь к заявке: от идеи ролика до формы, мессенджера или простой автоматизации.
+            </p>
+          </div>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
-          <ContactButton />
+          <ContactButton>Получить разбор</ContactButton>
         </FadeIn>
       </div>
     </section>
@@ -579,8 +630,8 @@ function MarqueeSection() {
   return (
     <section className="bg-[#0C0C0C] pt-24 pb-10 sm:pt-32 md:pt-40">
       <div className="flex flex-col gap-3">
-        <MarqueeRow images={marqueeImages.slice(0, 11)} direction="right" />
-        <MarqueeRow images={marqueeImages.slice(11)} direction="left" />
+        <MarqueeRow images={marqueeImages.slice(0, 5)} direction="right" />
+        <MarqueeRow images={marqueeImages.slice(5)} direction="left" />
       </div>
     </section>
   );
@@ -613,7 +664,7 @@ function AboutSection() {
         </FadeIn>
 
         <div className="flex flex-col items-center gap-16 sm:gap-20 md:gap-24">
-          <AnimatedText text="Я помогаю бизнесу выстроить понятную систему контента: смыслы, рубрики, подачу продукта, прогрев аудитории и регулярную коммуникацию с клиентами." />
+          <AnimatedText text="Я помогаю бизнесу связать контент, упаковку страницы и обращения в одну понятную систему. Не просто ролики, сайты или боты — а путь, где клиент видит ценность, доверяет и понимает, как оставить заявку." />
           <ContactButton />
         </div>
       </div>
@@ -629,7 +680,7 @@ function ServicesSection() {
     >
       <FadeIn delay={0} y={40}>
         <h2 className="mb-16 text-center text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight text-[#0C0C0C] sm:mb-20 md:mb-28">
-          Услуги
+          Что делаю
         </h2>
       </FadeIn>
 
@@ -645,10 +696,10 @@ function ServicesSection() {
               {service.number}
             </span>
             <div className="pt-1 sm:pt-3 md:pt-6">
-              <h3 className="mb-3 text-[clamp(1rem,2.2vw,2.1rem)] font-medium uppercase text-[#0C0C0C]">
+              <h3 className="mb-3 text-[clamp(1rem,2.2vw,2.1rem)] font-semibold uppercase leading-tight tracking-[0.01em] text-[#0C0C0C]">
                 {service.name}
               </h3>
-              <p className="max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-light leading-relaxed text-[#0C0C0C] opacity-60">
+              <p className="max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-normal leading-[1.7] text-[#0C0C0C] opacity-60">
                 {service.description}
               </p>
             </div>
@@ -680,16 +731,96 @@ function WorkProcessSection() {
               {step.number}
             </span>
             <div className="pt-1 sm:pt-3 md:pt-6">
-              <h3 className="mb-3 text-[clamp(1rem,2.2vw,2.1rem)] font-medium uppercase text-[#0C0C0C]">
+              <h3 className="mb-3 text-[clamp(1rem,2.2vw,2.1rem)] font-semibold uppercase leading-tight tracking-[0.01em] text-[#0C0C0C]">
                 {step.name}
               </h3>
-              <p className="max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-light leading-relaxed text-[#0C0C0C] opacity-60">
+              <p className="max-w-2xl text-[clamp(0.85rem,1.6vw,1.25rem)] font-normal leading-[1.7] text-[#0C0C0C] opacity-60">
                 {step.description}
               </p>
             </div>
           </FadeIn>
         ))}
       </div>
+    </section>
+  );
+}
+
+function PackagesSection() {
+  return (
+    <section id="packages" className="bg-white px-5 pt-8 pb-20 sm:px-8 sm:pt-10 sm:pb-24 md:px-10 md:pt-12 md:pb-28">
+      <FadeIn delay={0} y={40}>
+        <h2 className="mb-14 text-center text-[clamp(3rem,12vw,150px)] font-black uppercase leading-none tracking-tight text-[#0C0C0C] sm:mb-16 md:mb-20">
+          Пакеты
+        </h2>
+      </FadeIn>
+
+      <div className="mx-auto max-w-6xl border-t border-[rgba(12,12,12,0.15)]">
+        {packages.map((item, index) => (
+          <FadeIn
+            key={item.number}
+            delay={index * 0.08}
+            y={24}
+            className="grid gap-5 border-b border-[rgba(12,12,12,0.15)] py-7 text-[#0C0C0C] md:grid-cols-[120px_minmax(180px,0.8fr)_minmax(260px,1.25fr)_auto] md:items-center md:gap-8 md:py-8"
+          >
+            <span className="text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-none">
+              {item.number}
+            </span>
+            <div>
+              <h3 className="[font-family:var(--font-display)] text-[clamp(1.22rem,2.35vw,2.15rem)] font-bold uppercase leading-[1.08] tracking-[0.02em]">
+                {item.name}
+              </h3>
+              <p className="mt-4 text-[0.98rem] font-medium leading-[1.72] tracking-[0.005em] text-[#0C0C0C]/68 md:hidden">
+                {item.description}
+              </p>
+            </div>
+            <div className="max-w-2xl">
+              <p className="hidden text-[clamp(1rem,1.32vw,1.18rem)] font-medium leading-[1.7] tracking-[0.005em] text-[#0C0C0C]/68 md:block">
+                {item.description}
+              </p>
+              <p className="mt-3 text-[clamp(0.94rem,1.16vw,1.04rem)] font-medium leading-[1.68] tracking-[0.004em] text-[#0C0C0C]/52">
+                Входит: {item.includes}
+              </p>
+            </div>
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex w-fit rounded-full border-2 border-[#0C0C0C] px-7 py-3 text-xs font-semibold uppercase leading-none tracking-[0.14em] text-[#0C0C0C] transition-colors duration-200 hover:bg-[#0C0C0C] hover:text-white"
+            >
+              Обсудить
+            </a>
+          </FadeIn>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AuditSection() {
+  return (
+    <section id="audit" className="bg-white px-5 pb-24 sm:px-8 sm:pb-28 md:px-10 md:pb-36">
+      <FadeIn
+        y={30}
+        className="mx-auto grid max-w-6xl gap-8 border-y border-[rgba(12,12,12,0.15)] py-10 text-[#0C0C0C] md:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.85fr)] md:items-center md:py-12"
+      >
+        <div>
+          <h2 className="max-w-4xl text-[clamp(1.85rem,4.85vw,4.9rem)] font-black uppercase leading-[1.08] tracking-[0.012em]">
+            Бесплатно покажу 3 места, где вы теряете обращения
+          </h2>
+          <p className="mt-6 max-w-2xl text-[clamp(0.95rem,1.35vw,1.15rem)] font-normal leading-[1.7] text-[#0C0C0C]/60">
+            Посмотрю ваш профиль, сайт или страницу как обычный клиент: что непонятно, где слабая подача, что хуже конкурентов и куда может теряться заявка.
+          </p>
+        </div>
+
+        <div className="flex flex-col items-start gap-6 md:items-end">
+          <ul className="w-full max-w-sm space-y-3 text-sm font-semibold uppercase leading-relaxed tracking-[0.16em] text-[#0C0C0C]/60 md:text-right">
+            <li>профиль / сайт</li>
+            <li>контент / подача</li>
+            <li>кнопки / форма / мессенджер</li>
+          </ul>
+          <ContactButton>Получить разбор</ContactButton>
+        </div>
+      </FadeIn>
     </section>
   );
 }
@@ -722,11 +853,16 @@ function ProjectCard({
             <span className="text-[clamp(3rem,10vw,140px)] font-black leading-none">
               {project.number}
             </span>
-            <span className="max-w-[150px] text-sm font-medium uppercase tracking-widest sm:max-w-none sm:text-base">
-              {project.category}
-            </span>
+            <div className="max-w-[250px] sm:max-w-[360px]">
+              <span className="block text-[1.12rem] font-semibold uppercase leading-none tracking-[0.12em] sm:text-[1.32rem]">
+                {project.category}
+              </span>
+              <p className="mt-3 hidden max-w-[350px] text-[1.02rem] font-normal leading-[1.72] text-[#D7E2EA]/66 md:block">
+                {project.description}
+              </p>
+            </div>
           </div>
-          <div className="flex w-full justify-center sm:absolute sm:left-1/2 sm:w-auto sm:-translate-x-1/2">
+          <div className="flex w-full justify-center sm:absolute sm:left-[64%] sm:w-auto sm:-translate-x-1/2">
             <LiveProjectButton href={project.portfolioUrl} />
           </div>
         </div>
@@ -765,9 +901,14 @@ function ProjectsSection() {
       className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-5 py-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32"
     >
       <FadeIn delay={0} y={40}>
-        <h2 className="hero-heading mb-16 text-center text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28">
-          Кейсы
-        </h2>
+        <div className="mb-16 text-center sm:mb-20 md:mb-28">
+          <h2 className="hero-heading text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight">
+            Кейсы
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm font-medium uppercase leading-[1.75] tracking-[0.16em] text-[#D7E2EA]/55 sm:text-base">
+            Примеры контента, который работает на внимание, доверие и обращение.
+          </p>
+        </div>
       </FadeIn>
 
       <div id="contact" className="mx-auto max-w-6xl">
@@ -786,11 +927,13 @@ function ProjectsSection() {
 
 function FooterSection() {
   const footerNav = [
-    { label: 'Обо мне', href: '#about' },
-    { label: 'Услуги', href: '#services' },
+    { label: 'Главная', href: '#hero' },
+    { label: 'Что делаю', href: '#services' },
+    { label: 'Пакеты', href: '#packages' },
     { label: 'Кейсы', href: '#projects' },
-    { label: 'Портфолио', href: DEMOCASE_URL },
+    { label: 'Разбор', href: '#audit' },
     { label: 'Контакт', href: CONTACT_URL },
+    { label: 'Telegram', href: TELEGRAM_URL },
   ];
 
   const footerLinks = [
@@ -803,7 +946,7 @@ function FooterSection() {
     <footer className="bg-[#0C0C0C] px-5 pt-16 pb-8 text-[#D7E2EA] sm:px-8 sm:pt-20 md:px-10 md:pt-24">
       <div className="grid gap-14 border-t border-[#D7E2EA]/15 pt-10 md:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.55fr)] md:gap-16">
         <nav aria-label="Нижняя навигация" className="max-w-4xl">
-          <span className="mb-6 block text-xs font-medium uppercase tracking-[0.28em] text-[#D7E2EA]/45">
+          <span className="mb-6 block text-xs font-semibold uppercase leading-none tracking-[0.22em] text-[#D7E2EA]/45">
             Навигация
           </span>
           <div className="flex flex-col">
@@ -829,11 +972,11 @@ function FooterSection() {
 
         <div className="flex flex-col justify-between gap-12 md:min-h-[430px]">
           <div>
-            <span className="mb-6 block text-xs font-medium uppercase tracking-[0.28em] text-[#D7E2EA]/45">
+            <span className="mb-6 block text-xs font-semibold uppercase leading-none tracking-[0.22em] text-[#D7E2EA]/45">
               SHMN
             </span>
             <h2 className="max-w-sm text-[clamp(1.65rem,3vw,3.2rem)] font-black uppercase leading-none tracking-tight">
-              Контент-системы для бизнеса
+              Контент, упаковка и обращения для бизнеса
             </h2>
 
             <div className="mt-10 flex flex-col items-start gap-3">
@@ -843,7 +986,7 @@ function FooterSection() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[clamp(1rem,1.6vw,1.35rem)] font-medium uppercase tracking-widest text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+                  className="text-[clamp(1rem,1.6vw,1.35rem)] font-semibold uppercase leading-none tracking-[0.14em] text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
                 >
                   {link.label}
                 </a>
@@ -852,21 +995,21 @@ function FooterSection() {
           </div>
 
           <div className="max-w-md">
-            <p className="text-[clamp(0.95rem,1.25vw,1.15rem)] font-medium leading-relaxed tracking-[0.02em] text-[#D7E2EA]/68">
-              Создаю контент-системы, которые помогают бизнесу регулярно
-              проявляться, доносить ценность и усиливать доверие через контент.
+            <p className="text-[clamp(0.95rem,1.25vw,1.15rem)] font-medium leading-[1.7] tracking-[0.01em] text-[#D7E2EA]/68">
+              Помогаю бизнесу выстроить путь от просмотра контента до заявки:
+              понятная подача, точка обращения и простая автоматизация.
             </p>
-            <p className="mt-8 max-w-sm text-[0.8rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-[#D7E2EA]/55">
-              Контент должен работать, а не просто заполнять ленту.
+            <p className="mt-8 max-w-sm text-[0.8rem] font-semibold uppercase leading-[1.7] tracking-[0.16em] text-[#D7E2EA]/55">
+              Контент должен вести к действию, а не просто заполнять ленту.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mt-16 grid gap-4 border-t border-[#D7E2EA]/15 pt-6 text-xs font-medium uppercase tracking-[0.18em] text-[#D7E2EA]/60 sm:grid-cols-3 sm:items-center">
+      <div className="mt-16 grid gap-4 border-t border-[#D7E2EA]/15 pt-6 text-xs font-semibold uppercase leading-relaxed tracking-[0.16em] text-[#D7E2EA]/60 sm:grid-cols-3 sm:items-center">
         <span>© 2026 SHMN</span>
         <a
-          href="#root"
+          href="#hero"
           className="transition-opacity duration-200 hover:opacity-70 sm:text-center"
         >
           Наверх ↑
@@ -885,6 +1028,8 @@ function App() {
       <AboutSection />
       <ServicesSection />
       <WorkProcessSection />
+      <PackagesSection />
+      <AuditSection />
       <ProjectsSection />
       <FooterSection />
     </main>
